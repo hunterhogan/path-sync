@@ -6,6 +6,7 @@ on:
     branches-ignore:
       - main
       - 'sync/**'
+      - integration
   pull_request:
     branches-ignore:
       - main
