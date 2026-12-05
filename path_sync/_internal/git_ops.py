@@ -327,7 +327,7 @@ def _translate_newlines(text: str) -> str:
 
 
 def get_file_content_at_ref(repo: Repo, file_path: Path, ref: str) -> str | None:
-    rel_path = str(file_path.relative_to(repo.working_dir))
+    rel_path = file_path.relative_to(repo.working_dir).as_posix()
     with suppress(GitCommandError):
         return _translate_newlines(repo.git.show(f"{ref}:{rel_path}", strip_newline_in_stdout=False))
     return None
