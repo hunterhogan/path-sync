@@ -1,0 +1,23 @@
+name: __ROOT__
+ts: 2026-12-09 01:07:27.131916+00:00
+type: fix
+author: Hunter Hogan
+changelog_message: 'fix(validate): Add --remote option so validate-no-changes works without origin'
+group: __ROOT__
+message: 'fix(validate): Add --remote option so validate-no-changes works without origin
+
+
+  validate-no-changes built its base ref as origin/<branch>, so in a clone
+
+  whose remote has another name (a fork with remotes github and upstream)
+
+  git failed with "ambiguous argument ''origin/main''". The new --remote
+
+  option (default origin) selects the remote, and the default behavior is
+
+  unchanged.
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+rephrased: true
+short_sha: 8b5b47

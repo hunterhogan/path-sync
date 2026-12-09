@@ -15,7 +15,9 @@
 > **Since:** 0.4.1
 
 ```python
-def validate_no_changes(*, branch: str = "main", skip_sections_opt: str = "", src_root_opt: str = "") -> None: ...
+def validate_no_changes(
+    *, branch: str = "main", remote: str = "origin", skip_sections_opt: str = "", src_root_opt: str = ""
+) -> None: ...
 ```
 
 Validate no unauthorized changes to synced files.
@@ -25,6 +27,7 @@ Validate no unauthorized changes to synced files.
 | Flag | Type | Default | Env Var | Description |
 |---|---|---|---|---|
 | `-b`, `--branch` | `str` | `'main'` | `GITHUB_BASE_REF` | Branch to compare against (default: main; uses GITHUB_BASE_REF when set and -b not passed) |
+| `--remote` | `str` | `'origin'` | - | Git remote that holds the branch to compare against (default: origin) |
 | `--skip-sections` | `str` | `''` | - | Comma-separated path:section_id pairs to skip (e.g., 'justfile:coverage,pyproject.toml:default') |
 | `--src-root` | `str` | `''` | - | Repo root to validate (default: find git root from cwd) |
 
