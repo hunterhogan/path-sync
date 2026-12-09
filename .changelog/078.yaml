@@ -1,0 +1,30 @@
+name: copy
+ts: 2026-12-09 02:21:45.767730+00:00
+type: fix
+author: Hunter Hogan
+changelog_message: 'fix(copy): honor nested skip_sections paths on Windows'
+group: copy
+message: 'fix(copy): build dest keys with forward slashes on Windows
+
+
+  `_iter_sync_files` and `dest_only._src_for_dest_file` built dest keys with
+
+  `str(Path(dest_base) / rel)`, which uses `\` on Windows. The keys are looked up
+
+  in `Destination.skip_sections` (exact dict match against the forward-slash paths
+
+  written in the config) and compared with each other, so on Windows
+
+  `skip_sections` never matched a file found inside a directory or glob mapping,
+
+  and pull''s dest-only keys came out as `.cursor\rules\bar.mdc`.
+
+
+  Use `.as_posix()` for both keys. Fixes the two failing pull tests on Windows
+
+  (`test_dest_only_additive_after_mapped`, `test_dest_only_honors_copy_filters`).
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+rephrased: true
+short_sha: 9a0326
