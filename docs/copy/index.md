@@ -77,6 +77,7 @@ Copy files from SRC to DEST repositories.
 |---------|--------|
 | unreleased | fix(copy): honor nested skip_sections paths on Windows |
 | unreleased | fix(copy): keep orphan cleanup out of .venv, node_modules and other excluded folders |
+| unreleased | fix(copy): compare PR sync timestamps as datetimes |
 | 0.9.1 | fix(merge): Waits for default-branch CI and prompts on draft PRs |
 | 0.7.6 | fix(cmd_copy): enhance sync output with destination header and adjust summary formatting |
 | 0.7.4 | fix(copy): skip PR close when running with --local/--skip-commit |
