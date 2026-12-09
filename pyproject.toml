@@ -2,7 +2,7 @@
 
 [project]
 name = "path-sync"
-version = "0.10.0"
+version = "0.10.0+integration.3"
 description = "Sync files from a source repo to multiple destination repos"
 readme = "README.md"
 requires-python = ">=3.13"
