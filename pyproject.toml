@@ -67,6 +67,12 @@ docs = [
 release = ["pkg-ext"]
 # === OK_EDIT: path-sync release ===
 
+# Tools the justfile calls directly (not through `uv run`)
+dev-tools = [
+  "rust-just>=1.59",
+  "typos>=1.52",
+]
+
 [build-system]
 requires = [
   "hatchling",
@@ -134,6 +140,9 @@ extend-immutable-calls = ["typer.Option", "typer.Argument"]
 # pytest-examples print prefix is `#>`; ruff 0.16 markdown format turns that into `# >`
 exclude = ["docs/examples/**"]
 # === OK_EDIT: path-sync ruff ===
+
+[tool.uv]
+default-groups = ["dev", "dev-tools"]
 
 # === DO_NOT_EDIT: path-sync vulture ===
 [tool.vulture]
