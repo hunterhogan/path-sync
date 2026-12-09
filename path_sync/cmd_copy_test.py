@@ -37,6 +37,37 @@ CONFIG_NAME = "test-config"
 runner = CliRunner()
 
 
+@pytest.mark.parametrize(
+    "config_yaml",
+    [
+        pytest.param("name: empty\ndestinations:\n", id="null"),
+        pytest.param("name: empty\ndestinations: []\n", id="empty"),
+        pytest.param("name: empty\n", id="omitted"),
+    ],
+)
+@pytest.mark.parametrize("options", [[], ["--detailed-exit-code"]], ids=["normal", "detailed"])
+def test_copy_empty_destinations(tmp_repo: Path, config_yaml: str, options: list[str]) -> None:
+    config_path = tmp_repo / "empty.src.yaml"
+    config_path.write_text(config_yaml, encoding="utf-8")
+    result = CliRunner().invoke(
+        app,
+        [
+            "copy",
+            "--config-path",
+            str(config_path),
+            "--src-root",
+            str(tmp_repo),
+            "--local",
+            "--no-checkout",
+            "--no-prompt",
+            "--skip-orphan-cleanup",
+            *options,
+        ],
+    )
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert config_path.read_text(encoding="utf-8") == config_yaml
+
+
 def _make_dest(**kwargs) -> Destination:
     defaults = {"name": "test", "dest_path_relative": "."}
     return Destination.model_validate(defaults | kwargs)

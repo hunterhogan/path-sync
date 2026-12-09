@@ -1,0 +1,76 @@
+name: NullAsDefaultBase
+ts: 2026-12-09 02:22:06.735149+00:00
+type: keep_private
+full_path: _internal.models.NullAsDefaultBase
+---
+name: config
+ts: 2026-12-09 02:22:13.843370+00:00
+type: fix
+author: Hunter Hogan
+changelog_message: 'fix(config): treat null destinations as an empty list'
+group: config
+message: 'fix(config): treat null destinations as an empty list
+
+
+  A .src.yaml whose `destinations:` key has no value (for example after
+
+  commenting out every destination) loads as None, and pydantic rejected it
+
+  with a ValidationError traceback. Convert None to [] before validation,
+
+  so the config loads and `copy` finds nothing to sync.
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+rephrased: true
+short_sha: 5daa99
+---
+name: config
+ts: 2026-12-09 02:22:21.691923+00:00
+type: fix
+author: Hunter Hogan
+changelog_message: 'fix(config): use field defaults for null YAML values'
+group: config
+message: 'fix(config): treat any null config value as the field''s default
+
+
+  Widen the null handling from `destinations` to every field of SrcConfig,
+
+  Destination and PathMapping that has a default and does not accept None.
+
+  A shared base class drops such null keys in a `model_validator(mode="before")`,
+
+  so pydantic applies the default (`[]`, `{}`, `HeaderConfig()`, ...). A null
+
+  for a required field is kept and still fails with the normal validation
+
+  error.
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+rephrased: true
+short_sha: af5825
+---
+name: config
+ts: 2026-12-09 02:22:31.446796+00:00
+type: fix
+author: Hunter Hogan
+changelog_message: 'fix(config): apply null defaults in nested config models'
+group: config
+message: 'fix(config): treat null as the default in nested config models
+
+
+  Apply NullAsDefaultBase to every model a .src.yaml reaches: AutoMergeConfig,
+
+  CommitConfig, VerifyStep, VerifyConfig, HeaderConfig and PRFieldsBase (and so
+
+  PRDefaults and models_dep.PRConfig). The base class moves above the first of
+
+  them. A null for a required field, such as `run` or `message`, still fails
+
+  with the normal validation error.
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+rephrased: true
+short_sha: f6dee5
