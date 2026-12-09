@@ -1,0 +1,37 @@
+name: __ROOT__
+ts: 2026-12-09 01:08:27.369518+00:00
+type: fix
+author: Hunter Hogan
+changelog_message: 'fix(validate): detect protected edits in subfolders on Windows'
+group: __ROOT__
+message: 'fix(validate): use POSIX paths for git refs and skip_sections keys
+
+
+  On Windows, get_file_content_at_ref built `ref:path` from str(Path), which
+
+  has backslashes for a nested file. git does not accept them in `ref:path`
+
+  ("exists on disk, but not in ''HEAD''"), the GitCommandError was suppressed,
+
+  and validate_no_unauthorized_changes skipped the file as having no
+
+  baseline. An edit inside a DO_NOT_EDIT section of a nested file, such as
+
+  .github/workflows/*.yml, was never reported.
+
+
+  validation.py also used the backslash path as the skip_sections key and in
+
+  the reported `path:section_id`, so config keys (always forward slashes)
+
+  did not match.
+
+
+  Use as_posix() in both places. Pathspecs after `--` in the other git_ops
+
+  helpers are unchanged: git accepts backslashes there.
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+rephrased: true
+short_sha: ae7d79
