@@ -1,0 +1,12 @@
+name: __ROOT__
+ts: 2026-12-09 02:22:01.190490+00:00
+type: fix
+author: Hunter Hogan
+changelog_message: 'fix(verify): show the full quoted program path in output labels'
+group: __ROOT__
+message: 'fix(verify): log a quoted program path without its quotes
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+rephrased: true
+short_sha: 8d4657
